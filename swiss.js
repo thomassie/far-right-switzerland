@@ -134,8 +134,8 @@
     </div>
   </section>
 </div>
-<footer class="wrap foot">
-  <h2>How this is counted${DOT}</h2>
+<footer class="wrap foot" aria-labelledby="sfr-h-method">
+  <h2 id="sfr-h-method">Method and sources${DOT}</h2>
   <div>
     <ul>
       <li>Shares are party strengths in National Council elections: a party&rsquo;s votes as a share of all party votes. Voters have as many votes as their canton has seats, so the Federal Statistical Office adds the cantons up for Switzerland with &ldquo;fictitious voters&rdquo; (party votes divided by seats).</li>
@@ -150,6 +150,9 @@
   </div>
 </footer>`;
   if (root.dataset.header === 'false') root.querySelector('.masthead').remove();
+  // section links at the top and "↑ Top" in each later section
+  sectionLinks({ id: 'sfr-nav', place: (nav) => root.querySelector('.hero').before(nav),
+    items: [['sfr-h-all', 'Every election since 1971'], ['sfr-h-cantons', 'Canton by canton'], ['sfr-h-communes', 'Commune by commune'], ['sfr-h-why', 'What goes with it'], ['sfr-h-parties', 'What counts as far right'], ['sfr-h-method', 'Method and sources']] });
 
   // ---------- settings ----------
   const CANTONS = ['', 'Zürich', 'Bern', 'Luzern', 'Uri', 'Schwyz', 'Obwalden', 'Nidwalden', 'Glarus', 'Zug', 'Fribourg', 'Solothurn',
@@ -164,6 +167,68 @@
   } catch (e) { /* storage unavailable */ }
   const BINS = [1, 2, 5, 10, 20, 30, 40, 50];         // share, %: classes c1 (<1) ... c9 (50 and more), as on the German page
   const BIN_LABELS = ['<1', '1–2', '2–5', '5–10', '10–20', '20–30', '30–40', '40–50', '50+'];
+
+  // ---------- section links and "↑ Top" (design guide 2.4; the same function on every page of this repository) ----------
+  // One row of links to the sections, first thing in the embed, and "↑ Top" back to that row in every section but the
+  // first. The links scroll by script and leave the address alone (where a page keeps its view in the hash, the hash is
+  // the view's). A target stops 0.75rem below the host's sticky header, found from the element at the top of the window
+  // (data-top-offset="…" on the container overrides it). o.items: [heading id, short text]; o.place(nav) puts the row
+  // in; o.noTop: heading ids without "↑ Top"; o.topIn(h): where a heading's "↑ Top" goes (default: its section);
+  // o.target(h): the element to bring into view (default: the heading); o.land(el, below): where it stops, in px from
+  // the window's top (default: below the header).
+  function sectionLinks(o) {
+    const nav = document.createElement('nav');
+    nav.className = 'sec-nav' + (o.navClass ? ' ' + o.navClass : '');
+    nav.id = o.id;
+    nav.tabIndex = -1;
+    nav.setAttribute('aria-label', 'On this page');
+    nav.innerHTML = o.items.map(([id, text]) => '<a href="#' + id + '">' + text + '</a>').join('');
+    o.place(nav);
+    o.items.forEach(([id]) => {
+      const h = root.querySelector('#' + id);
+      if (!h || (o.noTop || []).includes(id)) return;
+      const host = o.topIn ? o.topIn(h) : h.closest('section, footer');
+      if (host) host.insertAdjacentHTML('afterbegin', '<a class="sec-top" href="#' + o.id + '">&uarr;&nbsp;Top</a>');
+    });
+    const headerBottom = () => {
+      const set = Number(root.dataset.topOffset);
+      if (root.dataset.topOffset != null && root.dataset.topOffset !== '' && Number.isFinite(set)) return set;
+      let n = document.elementFromPoint(Math.round(window.innerWidth / 2), 2), bottom = 0;
+      while (n && n !== document.body && n !== document.documentElement) {
+        if (root.contains(n)) break;
+        const pos = getComputedStyle(n).position;
+        if (pos === 'fixed' || pos === 'sticky') { bottom = Math.max(0, n.getBoundingClientRect().bottom); break; }
+        n = n.parentElement;
+      }
+      return bottom;
+    };
+    function go(el, focus) {
+      const below = headerBottom() + 12;
+      const at = o.land && el !== nav ? o.land(el, below) : null;
+      const y = Math.max(0, Math.round(window.scrollY + el.getBoundingClientRect().top - (at == null ? below : at)));
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+      try { window.scrollTo({ top: y, behavior }); } catch (e) { window.scrollTo(0, y); }
+      if (focus) { if (!focus.hasAttribute('tabindex')) focus.setAttribute('tabindex', '-1'); focus.focus({ preventScroll: true }); }
+    }
+    root.addEventListener('click', (ev) => {
+      const a = ev.target.closest('.sec-nav a, a.sec-top');
+      if (!a || !root.contains(a) || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      const t = root.querySelector(a.getAttribute('href'));
+      if (!t) return;
+      ev.preventDefault();
+      if (t === nav) go(nav, nav);
+      else go(o.target ? o.target(t) : t, t);
+    });
+    // a link to a section the current view hides is hidden too
+    const sync = () => nav.querySelectorAll('a').forEach((a) => {
+      const t = root.querySelector(a.getAttribute('href'));
+      const off = !t || !!t.closest('[hidden]');
+      if (a.hidden !== off) a.hidden = off;
+    });
+    sync();
+    if ('MutationObserver' in window) new MutationObserver(sync).observe(root, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+    return { go, nav };
+  }
 
   // ---------- helpers ----------
   const $ = (sel) => root.querySelector(sel.replace(/#([\w-]+)/g, '#sfr-$1'));
