@@ -1027,7 +1027,7 @@
 	{"y":2023,"u":3231,"n":"Au (SG)","k":17,"g":"german","f":40.03,"svp":38.77,"sm":1.26,"e":4309,"x":{"age65":18.49,"agri":0.61,"density":1774.62,"foreign":36.91,"income":51080.0,"jobs":57.77,"popchg":16.27}},
 	{"y":2023,"u":3232,"n":"Balgach","k":17,"g":"german","f":35.07,"svp":33.52,"sm":1.54,"e":3101,"x":{"age65":16.83,"agri":1.68,"density":777.15,"foreign":24.08,"income":55458.0,"jobs":91.4,"popchg":11.85}},
 	{"y":2023,"u":3233,"n":"Berneck","k":17,"g":"german","f":39.25,"svp":37.13,"sm":2.12,"e":2548,"x":{"age65":20.87,"agri":3.31,"density":705.16,"foreign":19.45,"income":53148.0,"jobs":60.16,"popchg":5.31}},
-	{"y":2023,"u":3234,"n":"Diepoldsau","k":17,"g":"german","f":40.17,"svp":39.41,"sm":0.76,"e":4092,"x":{"age65":17.09,"agri":7.23,"density":612.36,"foreign":25.81,"income":53658.0,"jobs":55.84,"popchg":15.65}},
+	{"y":2023,"u":3234,"n":"Diepoldsau","k":17,"g":"german","f":40.16,"svp":39.41,"sm":0.76,"e":4092,"x":{"age65":17.09,"agri":7.23,"density":612.36,"foreign":25.81,"income":53658.0,"jobs":55.84,"popchg":15.65}},
 	{"y":2023,"u":3235,"n":"Rheineck","k":17,"g":"german","f":41.51,"svp":37.07,"sm":4.44,"e":1900,"x":{"age65":21.29,"agri":1.2,"density":1575.11,"foreign":34.24,"income":45055.0,"jobs":45.53,"popchg":7.41}},
 	{"y":2023,"u":3236,"n":"St. Margrethen","k":17,"g":"german","f":44.92,"svp":43.14,"sm":1.78,"e":2524,"x":{"age65":17.22,"agri":0.84,"density":909.61,"foreign":51.24,"income":45784.0,"jobs":74.49,"popchg":8.83}},
 	{"y":2023,"u":3237,"n":"Thal","k":17,"g":"german","f":45.52,"svp":42.54,"sm":2.99,"e":4368,"x":{"age65":19.61,"agri":1.94,"density":715.73,"foreign":23.73,"income":51840.0,"jobs":53.76,"popchg":8.86}},
